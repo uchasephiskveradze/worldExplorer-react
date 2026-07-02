@@ -1,0 +1,21 @@
+@use '../../styles/mixins' as *;
+
+.loading-spinner {
+  @include flex-column(center, center);
+  gap: 1rem;
+  padding: 4rem;
+
+  &__ring {
+    width: 48px;
+    height: 48px;
+    border: 3px solid var(--color-outline-variant);
+    border-top-color: var(--color-primary);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+
+  p {
+    color: var(--color-text-muted);
+    font-weight: 500;
+  }
+}

@@ -1,0 +1,39 @@
+@use '../styles/mixins' as *;
+
+.not-found-page {
+  position: relative;
+  text-align: center;
+  padding: 6rem 1rem;
+  min-height: calc(100vh - #{$header-height} - 200px);
+  @include flex-column(center, center);
+
+  &__glow {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle,
+      rgba(77, 142, 255, 0.15),
+      transparent 70%
+    );
+    pointer-events: none;
+  }
+
+  h1 {
+    position: relative;
+    font-size: clamp(5rem, 15vw, 8rem);
+    font-weight: 800;
+    color: var(--color-primary);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.04em;
+  }
+
+  p {
+    position: relative;
+    color: var(--color-text-muted);
+    margin-bottom: 2rem;
+    font-size: 1.125rem;
+  }
+}

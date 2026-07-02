@@ -1,0 +1,39 @@
+@use '../styles/mixins' as *;
+
+.explore-page {
+  &__header {
+    margin-bottom: 2.5rem;
+
+    @include respond-to(md) {
+      @include flex-between(flex-end);
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    h1 {
+      font-size: clamp(1.75rem, 4vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.35rem;
+    }
+
+    p {
+      color: var(--color-text-muted);
+      opacity: 0.75;
+    }
+  }
+}
+
+.explore-filters {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  width: 100%;
+
+  @include respond-to(md) {
+    grid-template-columns: 1fr 220px;
+    max-width: 42rem;
+    margin-top: 0;
+    flex-shrink: 0;
+  }
+}

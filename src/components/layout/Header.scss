@@ -1,0 +1,220 @@
+@use '../../styles/mixins' as *;
+
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+
+  &__bar {
+    background: var(--color-header-bg);
+    border-bottom: 1px solid var(--color-outline-variant);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  }
+
+  &__top {
+    @include flex-between;
+    height: $header-height;
+    gap: 1rem;
+  }
+
+  &__logo {
+    @include flex-align-center;
+    gap: 0.5rem;
+    min-width: 0;
+    font-weight: 600;
+    font-size: 1.05rem;
+    color: var(--color-primary);
+
+    &-icon {
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+
+    &-text {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  }
+
+  &__nav {
+    @include flex-align-center;
+  }
+
+  &__link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    color: var(--color-text-muted);
+    font-weight: 600;
+    font-size: 0.875rem;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+
+    &:hover {
+      color: var(--color-primary);
+    }
+
+    &.active {
+      color: var(--color-primary);
+      font-weight: 700;
+    }
+  }
+
+  &__link-icon {
+    display: none;
+  }
+
+  &__badge {
+    background: var(--color-primary-container);
+    color: var(--color-on-primary-container);
+    font-size: 0.625rem;
+    padding: 0.1rem 0.4rem;
+    border-radius: $radius-full;
+    font-weight: 700;
+    min-width: 1rem;
+    text-align: center;
+  }
+
+  &__actions {
+    @include flex-align-center;
+    gap: 0.35rem;
+    flex-shrink: 0;
+  }
+
+  &__lang-btn {
+    padding: 0.35rem 0.6rem;
+    border-radius: $radius-md;
+    border: 1px solid var(--color-outline-variant);
+    background: transparent;
+    color: var(--color-text-muted);
+    font-weight: 600;
+    font-size: 0.8125rem;
+    cursor: pointer;
+
+    &:hover {
+      background: var(--color-surface-high);
+      color: var(--color-primary);
+    }
+  }
+
+  &__action-btn {
+    width: 2.25rem;
+    height: 2.25rem;
+    border: none;
+    border-radius: $radius-md;
+    background: transparent;
+    color: var(--color-text-muted);
+    cursor: pointer;
+    @include flex-center;
+
+    &:hover {
+      background: var(--color-surface-high);
+    }
+  }
+}
+
+@include respond-to(md) {
+  .header {
+    &__nav {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      height: $header-height;
+      gap: clamp(0.85rem, 2.5vw, 2rem);
+      pointer-events: none;
+
+      .header__link {
+        pointer-events: auto;
+      }
+    }
+
+    &__link.active::after {
+      content: '';
+      position: absolute;
+      bottom: -0.35rem;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: var(--color-primary);
+      border-radius: 2px;
+    }
+  }
+}
+
+@media (min-width: 768px) and (max-width: 960px) {
+  .header {
+    &__logo-text {
+      max-width: 7rem;
+    }
+
+    &__link {
+      font-size: 0.8125rem;
+    }
+
+    &__nav {
+      gap: 0.75rem;
+    }
+  }
+}
+
+@media (max-width: 767px) {
+  .header {
+    &__top {
+      height: $mobile-header-height;
+    }
+
+    &__logo-text {
+      max-width: 10rem;
+    }
+
+    &__nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 100;
+      justify-content: space-around;
+      padding: 0.25rem 0.5rem calc(0.25rem + env(safe-area-inset-bottom));
+      background: var(--color-header-bg);
+      border-top: 1px solid var(--color-outline-variant);
+      box-shadow: 0 -1px 8px rgba(15, 23, 42, 0.08);
+    }
+
+    &__link {
+      flex: 1;
+      flex-direction: column;
+      justify-content: center;
+      gap: 0.15rem;
+      padding: 0.35rem 0.25rem;
+      max-width: 6rem;
+      font-size: 0.625rem;
+      text-align: center;
+
+      span:not(.header__badge) {
+        line-height: 1.1;
+      }
+    }
+
+    &__link-icon {
+      display: block;
+      font-size: 1.35rem;
+    }
+
+    &__badge {
+      position: absolute;
+      top: 0;
+      right: 0.5rem;
+    }
+  }
+}
+
+@media (max-width: 380px) {
+  .header__logo-text {
+    display: none;
+  }
+}

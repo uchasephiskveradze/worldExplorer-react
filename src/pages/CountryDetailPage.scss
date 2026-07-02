@@ -1,0 +1,161 @@
+@use '../styles/mixins' as *;
+
+.country-detail {
+  display: grid;
+  gap: 2rem;
+
+  @include respond-to(lg) {
+    grid-template-columns: 5fr 7fr;
+    align-items: start;
+  }
+
+  &__visual {
+    @include flex-column;
+    gap: 1.5rem;
+  }
+
+  &__flag-card {
+    overflow: hidden;
+    padding: 0;
+    box-shadow: var(--shadow-lg);
+  }
+
+  &__flag {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+  }
+
+  &__coat {
+    @include flex-align-center;
+    gap: 1rem;
+    padding: 1.5rem;
+
+    img {
+      width: 5rem;
+      height: 5rem;
+      object-fit: contain;
+      padding: 0.5rem;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: $radius-md;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+  }
+
+  &__coat-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    margin-bottom: 0.25rem;
+  }
+
+  &__coat-name {
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+
+  &__header {
+    @include flex-between(flex-start);
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+
+    h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--color-primary);
+      margin-bottom: 0.25rem;
+    }
+  }
+
+  &__official {
+    font-size: 1.25rem;
+    color: var(--color-text-muted);
+    font-weight: 600;
+  }
+
+  &__favorite {
+    white-space: nowrap;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin-bottom: 2rem;
+
+    @include respond-to(sm) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  &__borders {
+    margin-bottom: 2rem;
+
+    h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+    }
+  }
+
+  &__border-chips {
+    @include flex-wrap;
+    gap: 0.5rem;
+  }
+
+  &__map {
+    h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+    }
+  }
+
+  &__map-link {
+    @include inline-flex-align;
+    margin-top: 0.75rem;
+    font-size: 0.875rem;
+  }
+}
+
+.detail-stat {
+  @include flex-align-center;
+  gap: 1rem;
+  padding: 1.25rem;
+  border-radius: $radius-xl;
+
+  &--wide {
+    @include respond-to(sm) {
+      grid-column: span 2;
+    }
+  }
+
+  &__icon {
+    width: 3rem;
+    height: 3rem;
+    border-radius: $radius-md;
+    background: rgba(173, 198, 255, 0.1);
+    color: var(--color-primary);
+    @include flex-center;
+    flex-shrink: 0;
+  }
+
+  &__label {
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--color-text-muted);
+    margin-bottom: 0.15rem;
+  }
+
+  &__value {
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+}

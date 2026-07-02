@@ -1,0 +1,139 @@
+@use '../../styles/mixins' as *;
+
+.country-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+
+  @include respond-to(sm) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include respond-to(lg) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.country-card {
+  @include card-surface;
+  border-radius: $radius-xl;
+  overflow: hidden;
+  @include flex-column;
+  contain: layout style paint;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 380px;
+
+  &--home {
+    .country-card__flag-wrap {
+      height: 14rem;
+    }
+  }
+
+  &__flag-wrap {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: var(--color-surface-dark);
+  }
+
+  &__flag {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &__favorite {
+    position: absolute;
+    top: 0.85rem;
+    right: 0.85rem;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    border: 1px solid var(--color-card-border);
+    background: var(--color-card-favorite-bg);
+    color: var(--color-card-favorite-fg);
+    cursor: pointer;
+    @include flex-center;
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.12);
+
+    &:hover {
+      color: var(--color-tertiary);
+    }
+
+    &.is-active {
+      color: var(--color-tertiary-container);
+    }
+  }
+
+  &__region-badge {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 0.75rem 1rem;
+    background: var(--color-flag-overlay);
+    pointer-events: none;
+
+    span {
+      display: inline-block;
+      padding: 0.2rem 0.55rem;
+      border-radius: $radius-sm;
+      background: var(--color-region-badge-bg);
+      color: var(--color-region-badge-text);
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+  }
+
+  &__body {
+    padding: 1.25rem 1.5rem 1.5rem;
+    @include flex-column;
+    flex: 1;
+    background: var(--color-card-bg);
+  }
+
+  &__head {
+    margin-bottom: 0.75rem;
+  }
+
+  &__name {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 0.15rem;
+    color: var(--color-text);
+  }
+
+  &__meta {
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+    font-weight: 500;
+  }
+
+  &__stats {
+    @include flex-wrap;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+    color: var(--color-text-muted);
+    font-size: 0.9375rem;
+
+    span {
+      @include inline-flex-align;
+      gap: 0.25rem;
+    }
+
+    .material-symbols-outlined {
+      font-size: 1.125rem;
+      color: var(--color-outline);
+    }
+  }
+
+  &__actions {
+    @include flex-row;
+    gap: 0.65rem;
+    margin-top: auto;
+
+    .btn {
+      flex: 1;
+    }
+  }
+}
